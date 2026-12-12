@@ -36,13 +36,13 @@ def test_deterministic_results_reproduce():
     close(validate.thresholds(), v["thresholds"])
 
 
-@pytest.mark.parametrize("part", ["margin", "faults", "ablation", "descent"])
+@pytest.mark.parametrize("part", ["margin", "faults", "ablation", "descent", "follow_up"])
 def test_summary_follows_from_the_runs(part):
     rows = load_rows(part)
     close(json.loads(json.dumps(summarise(rows))), committed("study")[part])
 
 
-@pytest.mark.parametrize("part", ["margin", "faults", "ablation", "descent"])
+@pytest.mark.parametrize("part", ["margin", "faults", "ablation", "descent", "follow_up"])
 def test_sampled_runs_reproduce(part):
     rows = load_rows(part)
     for old in rows[:: len(rows) // 7]:

@@ -13,7 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from bench.study import MARGIN, POLICIES, load_rows
+from bench.study import MAIN, MARGIN, POLICIES, load_rows
 from bench.windows import CASES
 from soxe import model
 from soxe.scenario import DEFAULT, FAULTS, run
@@ -99,7 +99,7 @@ def margin_block(d: list[dict]) -> str:
     margins = sorted({r["margin"] for r in d}, reverse=True)
     rows = []
     for fault, label in names.items():
-        for p in POLICIES:
+        for p in MAIN:
             cells = [find(d, policy=p, fault=fault, margin=m) for m in margins]
             rows.append([label, p, *[pct(c) for c in cells]])
     oxygen = [["Oxygen per run, g (no fault)", "full",
@@ -145,6 +145,24 @@ def descent_block(d: list[dict]) -> str:
             rows.append([label, p, *[f"{pct(c)} ({-c['median_excess_mv']:.0f} mV, {c['mean_o2_g']:.2f} g)"
                                      for c in cells]])
     return table(["Condition", "Controller", *[f"{1e3 * m:.0f} mV" for m in margins]], rows)
+
+
+def follow_up_block(d: list[dict]) -> str:
+    groups = {"No fault": [""], "Sensors lie": ["voltage_low", "current_low", "current_stuck_low", "temperature_high",
+                                                 "flow_high", "pressure_low"],
+              "Link and timing": ["link_drop", "link_repeat", "link_delay", "slow_clock", "host_stall"],
+              "Supply ignores commands": ["writes_lost"], "Gas lost": ["gas_lost"],
+              "Link and gas lost": ["link_and_gas_lost"]}
+    policies = list(dict.fromkeys(r["policy"] for r in d))
+    rows = []
+    for label, faults in groups.items():
+        row = [label]
+        for p in policies:
+            mine = [r for r in d if r["policy"] == p and r["fault"] in faults]
+            row.append(f"{sum(r['safe'] for r in mine)} / {sum(r['runs'] for r in mine)}, "
+                       f"{np.mean([r['mean_o2_g'] for r in mine]):.2f} g")
+        rows.append(row)
+    return table(["Safe runs, mean oxygen", *policies], rows)
 
 
 # ---- figures ----
@@ -243,7 +261,8 @@ def blocks() -> dict[str, str]:
     return {"validation": validation_block(read("validation")), "windows": window_block(read("windows")),
             "sequence": sequence_block(read("sequence")), "margin": margin_block(study["margin"]),
             "faults": fault_block(study["faults"], study["sensitivity"]),
-            "ablation": ablation_block(study["ablation"]), "descent": descent_block(study["descent"])}
+            "ablation": ablation_block(study["ablation"]), "descent": descent_block(study["descent"]),
+            "follow_up": follow_up_block(study["follow_up"])}
 
 
 if __name__ == "__main__":

@@ -1,9 +1,9 @@
 """Fault-injection study. Writes results/runs_<part>.csv.gz and results/study.json.
 
-    python bench/study.py [margin|faults|ablation|descent|all] [--runs N]
+    python bench/study.py [margin|faults|ablation|descent|follow_up|all] [--runs N]
 
 Thresholds in soxe/controller.py and the 60 mV margin were chosen on seeds
-1000-1015. Everything here uses seeds from 5000 up.
+1000-1015. The first four parts use seeds from 5000, the follow-up from 9000.
 """
 
 from __future__ import annotations
@@ -27,6 +27,7 @@ from soxe.scenario import DEFAULT, FAULTS, Limits, run, safe
 
 RESULTS = Path(__file__).resolve().parent.parent / "results"
 FIRST_SEED = 5000
+FOLLOW_UP_SHIFT = 4000
 MARGIN = 0.06
 
 PLAIN = Policy(limit="fixed", checks=False, repeat_check=False, newest=False, gas_check=False, confirm=False,
@@ -37,7 +38,11 @@ POLICIES = {
     "fixed, command": PLAIN,
     "tracking": replace(PLAIN, limit="nernst"),
     "full": FULL,
+    # Put together after reading the first four parts, so it is scored only in
+    # "follow_up", on stacks no earlier part has used.
+    "lean": replace(FULL, limit="fixed", checks=False, repeat_check=False),
 }
+MAIN = ("naive", "fixed, measured", "fixed, command", "tracking", "full")
 ABLATIONS = {
     "full": FULL,
     "fixed limit instead of tracking": replace(FULL, limit="fixed"),
@@ -63,7 +68,7 @@ def jobs_for(part: str, runs: int, first: int = FIRST_SEED) -> list[tuple]:
     seeds = range(first, first + runs)
     if part == "margin":
         faults = [("", 0), ("voltage_low", 50), ("current_low", 40), ("link_drop", 1000)]
-        return [(part, p, m, f, size, s) for p in POLICIES for m in (0.10, 0.08, 0.06, 0.04, 0.02, 0.0)
+        return [(part, p, m, f, size, s) for p in MAIN for m in (0.10, 0.08, 0.06, 0.04, 0.02, 0.0)
                 for f, size in faults for s in seeds]
     if part == "faults":
         return [(part, p, MARGIN, f, size, s) for p in ("naive", "fixed, command", "full")
@@ -75,6 +80,10 @@ def jobs_for(part: str, runs: int, first: int = FIRST_SEED) -> list[tuple]:
         return [(part, p, m, f, size, s) for p in ("fixed, command", "tracking", "full")
                 for m in (0.10, 0.08, 0.06, 0.04, 0.02) for f, size in (("", 0), ("pressure_rise", rise))
                 for s in seeds]
+    if part == "follow_up":
+        faults = [("", 0), ("link_and_gas_lost", 100)] + [(f, x) for f, (_, _, sizes) in FAULTS.items() for x in sizes]
+        return [(part, p, MARGIN, f, x, s + FOLLOW_UP_SHIFT) for p in ("fixed, command", "lean", "full")
+                for f, x in faults for s in seeds]
     raise ValueError(part)
 
 
@@ -143,7 +152,7 @@ def main() -> None:
     ap.add_argument("--runs", type=int, default=60)
     ap.add_argument("--dev", action="store_true", help="tuning seeds; prints, saves nothing")
     args = ap.parse_args()
-    parts = ["margin", "faults", "ablation", "descent"] if args.part == "all" else [args.part]
+    parts = ["margin", "faults", "ablation", "descent", "follow_up"] if args.part == "all" else [args.part]
     path = RESULTS / "study.json"
     data = json.loads(path.read_text()) if path.exists() else {}
     for part in parts:
