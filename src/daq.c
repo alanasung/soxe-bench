@@ -386,7 +386,7 @@ int sxd_task_create(int device, int *task) {
 
 int sxd_task_clear(int task) {
     int err = OK;
-    dev_t_ *d;
+    dev_t_ *d = 0;
     if (!find_task(task, &d, &err)) return err;
     free_task(d, (task & 0xff) - 1);
     return OK;
@@ -395,7 +395,7 @@ int sxd_task_clear(int task) {
 static int add_channel(int task, int kind, int line, double lo, double hi, double slope, double offset) {
     static const double RANGES[] = {0.2, 1, 5, 10};
     int err = OK;
-    dev_t_ *d;
+    dev_t_ *d = 0;
     task_t *t = find_task(task, &d, &err);
     if (!t) return err;
     if (t->running) return fail(ERR_STATE, "stop the task before adding a channel");
@@ -429,7 +429,7 @@ int sxd_add_ao(int task, int line, double lo, double hi, double slope, double of
 
 int sxd_set_clock(int task, double rate_hz, int mode, int samples) {
     int err = OK;
-    dev_t_ *d;
+    dev_t_ *d = 0;
     task_t *t = find_task(task, &d, &err);
     if (!t) return err;
     if (t->running) return fail(ERR_STATE, "stop the task before changing its clock");
@@ -445,7 +445,7 @@ int sxd_set_clock(int task, double rate_hz, int mode, int samples) {
 
 int sxd_set_read_policy(int task, int position, int overwrite) {
     int err = OK;
-    dev_t_ *d;
+    dev_t_ *d = 0;
     task_t *t = find_task(task, &d, &err);
     if (!t) return err;
     if ((position != READ_OLDEST && position != READ_NEWEST) || (overwrite != 0 && overwrite != 1))
@@ -457,7 +457,7 @@ int sxd_set_read_policy(int task, int position, int overwrite) {
 
 int sxd_task_start(int task) {
     int err = OK;
-    dev_t_ *d;
+    dev_t_ *d = 0;
     task_t *t = find_task(task, &d, &err);
     if (!t) return err;
     if (t->running) return fail(ERR_STATE, "task is already running");
@@ -483,7 +483,7 @@ int sxd_task_start(int task) {
 
 int sxd_task_stop(int task) {
     int err = OK;
-    dev_t_ *d;
+    dev_t_ *d = 0;
     task_t *t = find_task(task, &d, &err);
     if (!t) return err;
     t->running = 0;
@@ -492,7 +492,7 @@ int sxd_task_stop(int task) {
 
 int sxd_wait_done(int task, double timeout_s) {
     int err = OK;
-    dev_t_ *d;
+    dev_t_ *d = 0;
     task_t *t = find_task(task, &d, &err);
     if (!t) return err;
     if (!t->running || t->mode != SAMPLE_FINITE) return fail(ERR_STATE, "not a running finite task");
@@ -529,7 +529,7 @@ static int read_now(dev_t_ *d, task_t *t, int task, int n, double timeout, doubl
 
 int sxd_read(int task, int n, double timeout_s, double *data, int data_len, int *samples_read) {
     int err = OK;
-    dev_t_ *d;
+    dev_t_ *d = 0;
     if (!data || !samples_read) return fail(ERR_ARG, "null argument");
     *samples_read = 0;
     task_t *t = find_task(task, &d, &err);
@@ -575,7 +575,7 @@ int sxd_read(int task, int n, double timeout_s, double *data, int data_len, int 
 
 int sxd_write(int task, const double *values, int values_len) {
     int err = OK;
-    dev_t_ *d;
+    dev_t_ *d = 0;
     if (!values) return fail(ERR_ARG, "null argument");
     task_t *t = find_task(task, &d, &err);
     if (!t) return err;
@@ -594,7 +594,7 @@ int sxd_write(int task, const double *values, int values_len) {
 
 int sxd_read_status(int task, double *acquired, double *consumed, double *lost, int *available, double *age) {
     int err = OK;
-    dev_t_ *d;
+    dev_t_ *d = 0;
     if (!acquired || !consumed || !lost || !available || !age) return fail(ERR_ARG, "null argument");
     *acquired = *consumed = *lost = *age = 0;
     *available = 0;

@@ -9,8 +9,7 @@ jobs:
         with:
           python-version: "3.14"
       - run: make test
-      - name: Deterministic results reproduce
+      - name: Deterministic results regenerate
         run: |
           make quick
-          git diff --exit-code --stat results/windows.json results/sequence.json || echo "last-digit differences; see diff above"
           .venv/bin/python -m pytest -q tests/test_results.py

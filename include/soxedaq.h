@@ -25,7 +25,8 @@
 int sxd_abi_version(void);
 int sxd_last_error(char *text, int text_len);
 int sxd_error_name(int code, char *text, int text_len);
-/* MATLAB does not import #define or enum values, so constants go by name. */
+/* A caller that loads the library at run time cannot see #define values, so
+ * constants go by name. */
 int sxd_constant(const char *name, int *value);
 
 /* ---- device session ---- */

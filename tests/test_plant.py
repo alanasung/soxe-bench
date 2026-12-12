@@ -11,8 +11,8 @@ from soxe import model
 from soxe.device import Device
 
 
-def settle(dev, volts, flow, seconds=600, **params):
-    dev.sim_set(hot_start_k=model.T_REF, r_lead=0.0, **params)
+def settle(dev, volts, flow, seconds=600, kelvin=model.T_REF, **params):
+    dev.sim_set(hot_start_k=kelvin, r_lead=0.0, **params)
     out = dev.task()
     out.add_ao(0, 0, 16, 1.6)
     out.add_ao(1, 0, 100, 10)
@@ -20,12 +20,13 @@ def settle(dev, volts, flow, seconds=600, **params):
     dev.sim_advance(seconds)
 
 
-@pytest.mark.parametrize(("volts", "flow"), [(9.5, 55), (10.2, 55), (10.4, 30), (10.5, 90)])
-def test_c_and_python_models_agree(dev, volts, flow):
-    settle(dev, volts, flow, ea=0.0)  # no temperature effect on resistance
+@pytest.mark.parametrize(("volts", "flow", "kelvin"), [(9.5, 55, 1073), (10.2, 55, 1020), (10.4, 30, 1073),
+                                                       (10.5, 90, 1110)])
+def test_c_and_python_models_agree(dev, volts, flow, kelvin):
+    settle(dev, volts, flow, kelvin=kelvin)
     i = dev.sim_get("current")
     assert i > 0.5
-    stack = model.Stack(ea=0.0)
+    stack = model.Stack()
     x_in, x_out = stack.composition(i, flow)
     assert dev.sim_get("x_in") == pytest.approx(x_in, rel=2e-3)
     assert dev.sim_get("x_out_mean") == pytest.approx(x_out, rel=2e-3)
@@ -72,6 +73,19 @@ def test_gas_without_current_oxidises_nickel(dev):
     with Device(2) as other:
         settle(other, 0.0, 55, seconds=100)
         assert other.sim_get("t_ox") > 80
+
+
+def test_gas_rich_in_co_is_scored_without_any_current(dev):
+    """Past the Boudouard point carbon forms from the gas itself."""
+    dev.sim_set(p_anode=0.2)
+    settle(dev, 0.0, 55, x_fresh=0.97)
+    t, pressure = dev.sim_get("t_cold"), dev.sim_get("p_cath")
+    x = dev.sim_get("x_out_mean")
+    expect = (model.nernst_co2(x, 0.2, t)
+              - model.nernst_carbon(x * dev.sim_get("y_carbon") * pressure, 0.2, t))
+    assert dev.sim_get("current") == 0
+    assert dev.sim_get("excess") == pytest.approx(expect, abs=1e-3)
+    assert expect > 0 and dev.sim_get("t_coke") > 300
 
 
 def test_janaf_free_energies():
