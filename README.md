@@ -20,7 +20,7 @@ not connected to or endorsed by MIT Haystack Observatory, the MOXIE team or NASA
    trusted became a way to fail. With the pressure reading 75 % low, the most elaborate controller was safe in 58 % of runs,
    and the fixed limit in 100 %.
 4. **On a Venus descent the same idea paid off**, because there the limit really moves.
-5. **"Power off" is the wrong safe state while gas flows.** A watchdog that only cut the voltage failed every run in which the link was lost.
+5. **"Power off" is the wrong safe state while gas flows.** A watchdog that only cut the voltage failed every run in which the link was lost and the gas kept flowing.
 
 ## The problem
 
@@ -304,10 +304,11 @@ Share of safe runs, in per cent, at 60 mV.
 | sensor trip: voltage and gas off | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
 <!-- ablation:end -->
 
-- **Needed:** the low-gas check, seeing the supply obey before removing the gas, and a park state that keeps voltage on.
+- **Needed:** the low-gas check, and seeing the supply obey before removing the gas.
 - **Depends on the supply:** with a supply that holds a voltage, the watchdog mattered only when link and gas failed together.
   With one that holds a current, removing it dropped link-loss survival from 100 to 47 %.
-- **Harmful:** a watchdog that cuts the voltage and leaves the gas on.
+- **Harmful:** a watchdog that cuts the voltage and leaves the gas on. Cutting both together did as well as parking at a
+  voltage in every column but one: it failed every run in which the supply ignored commands.
 - **Needed only because of tracking:** the sensor cross-checks. Without them a stack that tracks fails every +80 K run.
 - **No effect seen here:** reading the newest samples first, the repeated-data check, and limiting on the sent voltage once the
   cross-checks exist. That means this study gives no evidence for them, not that they are useless.
