@@ -1,0 +1,61 @@
+{
+ "wait_s": 120.0,
+ "rows": [
+  {
+   "action": "supply off, gas still on",
+   "supply_mode": "voltage",
+   "carbon_s": 0.0,
+   "oxidation_s": 114.8,
+   "x_out": 0.001
+  },
+  {
+   "action": "supply off and gas off together",
+   "supply_mode": "voltage",
+   "carbon_s": 0.0,
+   "oxidation_s": 0.0,
+   "x_out": 0.014
+  },
+  {
+   "action": "gas off, supply holds its current",
+   "supply_mode": "current",
+   "carbon_s": 115.8,
+   "oxidation_s": 0.0,
+   "x_out": 1.0
+  },
+  {
+   "action": "gas off, supply holds its voltage",
+   "supply_mode": "voltage",
+   "carbon_s": 1.3,
+   "oxidation_s": 0.0,
+   "x_out": 0.886
+  },
+  {
+   "action": "gas off, supply at 0.95 V per cell",
+   "supply_mode": "voltage",
+   "carbon_s": 0.0,
+   "oxidation_s": 0.0,
+   "x_out": 0.415
+  },
+  {
+   "action": "gas on, supply at 0.95 V per cell",
+   "supply_mode": "voltage",
+   "carbon_s": 0.0,
+   "oxidation_s": 0.0,
+   "x_out": 0.179
+  },
+  {
+   "action": "nothing done, inlet thins by half, current held",
+   "supply_mode": "current",
+   "carbon_s": 0.0,
+   "oxidation_s": 0.0,
+   "x_out": 0.743
+  },
+  {
+   "action": "nothing done, inlet thins by half, voltage held",
+   "supply_mode": "voltage",
+   "carbon_s": 0.0,
+   "oxidation_s": 0.0,
+   "x_out": 0.557
+  }
+ ]
+}

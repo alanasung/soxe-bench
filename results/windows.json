@@ -1,0 +1,202 @@
+{
+ "temperature_c": 800,
+ "park_v": 0.95,
+ "cases": {
+  "Mars, MOXIE compressor": {
+   "cathode_bar": 0.56,
+   "anode_bar": 0.5,
+   "co2_fraction": 0.95158,
+   "boudouard_x": 0.9353367343098924,
+   "crossing_v": 1.0880046474466802,
+   "crossing_v_760C": 1.0717583411912694,
+   "floor_v": 0.8611902681098749,
+   "floor_v_760C": 0.8781741760267561,
+   "rows": [
+    {
+     "conversion": 0.3,
+     "co2_potential_outlet": 0.9295642447673345,
+     "carbon_potential": 1.1376342124610286,
+     "zone_mv": 208.06996769369414,
+     "max_a_cm2": 0.2350231651834409,
+     "max_a_cm2_60mv": 0.17455148608648458,
+     "max_a_cm2_100mv": 0.13423703335518036
+    },
+    {
+     "conversion": 0.5,
+     "co2_potential_outlet": 0.9704928367480116,
+     "carbon_potential": 1.1140497145402084,
+     "zone_mv": 143.55687779219684,
+     "max_a_cm2": 0.18002720818879778,
+     "max_a_cm2_60mv": 0.11955552909184146,
+     "max_a_cm2_100mv": 0.07924107636053736
+    },
+    {
+     "conversion": 0.75,
+     "co2_potential_outlet": 1.0281314780326563,
+     "carbon_potential": 1.095319289194092,
+     "zone_mv": 67.18781116143569,
+     "max_a_cm2": 0.1292769358166858,
+     "max_a_cm2_60mv": 0.06880525671972948,
+     "max_a_cm2_100mv": 0.0284908039884255
+    }
+   ]
+  },
+  "Mars, no compressor": {
+   "cathode_bar": 0.00751,
+   "anode_bar": 0.00751,
+   "co2_fraction": 0.95158,
+   "boudouard_x": 0.9990107322089443,
+   "crossing_v": 1.187262710449162,
+   "crossing_v_760C": 1.16465229886869,
+   "floor_v": 0.7641271340639932,
+   "floor_v_760C": 0.7847289195952204,
+   "rows": [
+    {
+     "conversion": 0.3,
+     "co2_potential_outlet": 0.8325011107214528,
+     "carbon_potential": 1.2399374899318467,
+     "zone_mv": 407.4363792103939,
+     "max_a_cm2": 0.4359568595159341,
+     "max_a_cm2_60mv": 0.37548518041897777,
+     "max_a_cm2_100mv": 0.3351707276876736
+    },
+    {
+     "conversion": 0.5,
+     "co2_potential_outlet": 0.8734297027021299,
+     "carbon_potential": 1.2163529920110265,
+     "zone_mv": 342.9232893088966,
+     "max_a_cm2": 0.380960902521291,
+     "max_a_cm2_60mv": 0.32048922342433467,
+     "max_a_cm2_100mv": 0.2801747706930305
+    },
+    {
+     "conversion": 0.75,
+     "co2_potential_outlet": 0.9310683439867746,
+     "carbon_potential": 1.19762256666491,
+     "zone_mv": 266.55422267813543,
+     "max_a_cm2": 0.330210630149179,
+     "max_a_cm2_60mv": 0.2697389510522227,
+     "max_a_cm2_100mv": 0.2294244983209185
+    }
+   ]
+  },
+  "Venus 60 km, ambient": {
+   "cathode_bar": 0.2199,
+   "anode_bar": 0.2199,
+   "co2_fraction": 0.964,
+   "boudouard_x": 0.9722086560332777,
+   "crossing_v": 1.1098483835551052,
+   "crossing_v_760C": 1.0913399245558215,
+   "floor_v": 0.8497662447367195,
+   "floor_v_760C": 0.8695218905358315,
+   "rows": [
+    {
+     "conversion": 0.3,
+     "co2_potential_outlet": 0.910445711503244,
+     "carbon_potential": 1.161352532076077,
+     "zone_mv": 250.90682057283286,
+     "max_a_cm2": 0.278362984868764,
+     "max_a_cm2_60mv": 0.21789130577180765,
+     "max_a_cm2_100mv": 0.17757685304050344
+    },
+    {
+     "conversion": 0.5,
+     "co2_potential_outlet": 0.9513904753666754,
+     "carbon_potential": 1.137733323474148,
+     "zone_mv": 186.3428481074726,
+     "max_a_cm2": 0.22323468664747495,
+     "max_a_cm2_60mv": 0.16276300755051862,
+     "max_a_cm2_100mv": 0.12244855481921442
+    },
+    {
+     "conversion": 0.75,
+     "co2_potential_outlet": 1.0089683396371703,
+     "carbon_potential": 1.1189855326847207,
+     "zone_mv": 110.01719304755042,
+     "max_a_cm2": 0.17243192392411436,
+     "max_a_cm2_60mv": 0.11196024482715804,
+     "max_a_cm2_100mv": 0.07164579209585394
+    }
+   ]
+  },
+  "Venus 55 km, ambient": {
+   "cathode_bar": 0.4959,
+   "anode_bar": 0.4959,
+   "co2_fraction": 0.964,
+   "boudouard_x": 0.9412546217183602,
+   "crossing_v": 1.09254392165579,
+   "crossing_v_760C": 1.075910826286915,
+   "floor_v": 0.8685668332042864,
+   "floor_v_760C": 0.887621716259418,
+   "rows": [
+    {
+     "conversion": 0.3,
+     "co2_potential_outlet": 0.929246299970811,
+     "carbon_potential": 1.1425519436085099,
+     "zone_mv": 213.3056436376989,
+     "max_a_cm2": 0.24046621311394226,
+     "max_a_cm2_60mv": 0.17999453401698595,
+     "max_a_cm2_100mv": 0.13968008128568174
+    },
+    {
+     "conversion": 0.5,
+     "co2_potential_outlet": 0.9701910638342424,
+     "carbon_potential": 1.118932735006581,
+     "zone_mv": 148.7416711723386,
+     "max_a_cm2": 0.18533791489265322,
+     "max_a_cm2_60mv": 0.12486623579569692,
+     "max_a_cm2_100mv": 0.08455178306439283
+    },
+    {
+     "conversion": 0.75,
+     "co2_potential_outlet": 1.027768928104737,
+     "carbon_potential": 1.1001849442171538,
+     "zone_mv": 72.41601611241677,
+     "max_a_cm2": 0.134535152169293,
+     "max_a_cm2_60mv": 0.07406347307233667,
+     "max_a_cm2_100mv": 0.03374902034103257
+    }
+   ]
+  },
+  "Venus 50 km, ambient": {
+   "cathode_bar": 1.004,
+   "anode_bar": 1.004,
+   "co2_fraction": 0.964,
+   "boudouard_x": 0.8929566250573036,
+   "crossing_v": 1.0786718844919807,
+   "crossing_v_760C": 1.0641969420764363,
+   "floor_v": 0.8848745125595628,
+   "floor_v_760C": 0.9033215521872042,
+   "rows": [
+    {
+     "conversion": 0.3,
+     "co2_potential_outlet": 0.9455539793260874,
+     "carbon_potential": 1.1262442642532335,
+     "zone_mv": 180.6902849271461,
+     "max_a_cm2": 0.20759445468766452,
+     "max_a_cm2_60mv": 0.14712277559070822,
+     "max_a_cm2_100mv": 0.106808322859404
+    },
+    {
+     "conversion": 0.5,
+     "co2_potential_outlet": 0.9864987431895188,
+     "carbon_potential": 1.1026250556513044,
+     "zone_mv": 116.12631246178562,
+     "max_a_cm2": 0.1524661564663754,
+     "max_a_cm2_60mv": 0.09199447736941907,
+     "max_a_cm2_100mv": 0.051680024638114976
+    },
+    {
+     "conversion": 0.75,
+     "co2_potential_outlet": 1.0440766074600136,
+     "carbon_potential": 1.0838772648618773,
+     "zone_mv": 39.800657401863674,
+     "max_a_cm2": 0.10166339374301502,
+     "max_a_cm2_60mv": 0.041191714646058704,
+     "max_a_cm2_100mv": 0.0008772619147547204
+    }
+   ]
+  }
+ },
+ "zone_change_per_pressure_doubling_mv": -32.050055384345555
+}

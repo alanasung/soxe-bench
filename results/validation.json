@@ -1,0 +1,534 @@
+{
+ "polarisation": {
+  "csa005_100gph_calibration": {
+   "rows": [
+    {
+     "c": 770,
+     "flow": 100,
+     "slope_pub": 1.5662,
+     "half_width": 0.5175,
+     "slope": 1.7199911567376747,
+     "intercept_pub": 0.8918,
+     "intercept": 0.8695639147186186
+    },
+    {
+     "c": 790,
+     "flow": 100,
+     "slope_pub": 1.51,
+     "half_width": 0.065,
+     "slope": 1.4765021898730677,
+     "intercept_pub": 0.859,
+     "intercept": 0.8608860429632242
+    },
+    {
+     "c": 800,
+     "flow": 100,
+     "slope_pub": 1.2923,
+     "half_width": 0.0566,
+     "slope": 1.389989700010847,
+     "intercept_pub": 0.8727,
+     "intercept": 0.8550203235723881
+    },
+    {
+     "c": 810,
+     "flow": 100,
+     "slope_pub": 1.3033,
+     "half_width": 0.0595,
+     "slope": 1.3124596593445768,
+     "intercept_pub": 0.8492,
+     "intercept": 0.8491546041815519
+    },
+    {
+     "c": 830,
+     "flow": 100,
+     "slope_pub": 1.1621,
+     "half_width": 0.0648,
+     "slope": 1.1803849147279073,
+     "intercept_pub": 0.8375,
+     "intercept": 0.8374231653998784
+    }
+   ],
+   "slope_mean_abs_pct": 4.374677840537513,
+   "slope_bias_pct": 3.4873186318770544,
+   "slope_worst_pct": 9.819381735262066,
+   "intercept_rms_mv": 12.732474776108225,
+   "voltage_at_0p1_rms_mv": 4.807619609960046,
+   "voltage_at_0p1_worst_mv": 7.910706426527225
+  },
+  "csa005_other_flows_held_out": {
+   "rows": [
+    {
+     "c": 770,
+     "flow": 30,
+     "slope_pub": 2.2586,
+     "half_width": 0.0768,
+     "slope": 2.085000720057517,
+     "intercept_pub": 0.89,
+     "intercept": 0.8954698234881601
+    },
+    {
+     "c": 770,
+     "flow": 55,
+     "slope_pub": 1.9105,
+     "half_width": 0.0509,
+     "slope": 1.8616255828726749,
+     "intercept_pub": 0.8813,
+     "intercept": 0.8822347766875506
+    },
+    {
+     "c": 790,
+     "flow": 30,
+     "slope_pub": 2.0274,
+     "half_width": 0.0547,
+     "slope": 1.8425867975462034,
+     "intercept_pub": 0.8806,
+     "intercept": 0.8869500329161747
+    },
+    {
+     "c": 790,
+     "flow": 55,
+     "slope_pub": 1.6911,
+     "half_width": 0.0943,
+     "slope": 1.6076923735501394,
+     "intercept_pub": 0.8688,
+     "intercept": 0.8744112592788615
+    },
+    {
+     "c": 800,
+     "flow": 30,
+     "slope_pub": 1.9346,
+     "half_width": 0.0252,
+     "slope": 1.753613019766312,
+     "intercept_pub": 0.8757,
+     "intercept": 0.8817140141050768
+    },
+    {
+     "c": 800,
+     "flow": 35,
+     "slope_pub": 1.7778,
+     "half_width": 0.0418,
+     "slope": 1.6689264048818049,
+     "intercept_pub": 0.8764,
+     "intercept": 0.8794229822150599
+    },
+    {
+     "c": 800,
+     "flow": 40,
+     "slope_pub": 1.7119,
+     "half_width": 0.0334,
+     "slope": 1.6145188263728252,
+     "intercept_pub": 0.8727,
+     "intercept": 0.876626560247383
+    },
+    {
+     "c": 800,
+     "flow": 45,
+     "slope_pub": 1.6122,
+     "half_width": 0.0093,
+     "slope": 1.5728283878931097,
+     "intercept_pub": 0.8742,
+     "intercept": 0.8740325119874462
+    },
+    {
+     "c": 800,
+     "flow": 50,
+     "slope_pub": 1.6015,
+     "half_width": 0.0312,
+     "slope": 1.5322656895913918,
+     "intercept_pub": 0.8685,
+     "intercept": 0.872213729983915
+    },
+    {
+     "c": 800,
+     "flow": 55,
+     "slope_pub": 1.5526,
+     "half_width": 0.043,
+     "slope": 1.505474146006653,
+     "intercept_pub": 0.8679,
+     "intercept": 0.8699919078740831
+    },
+    {
+     "c": 800,
+     "flow": 60,
+     "slope_pub": 1.5505,
+     "half_width": 0.0618,
+     "slope": 1.4837368678460732,
+     "intercept_pub": 0.8639,
+     "intercept": 0.8678852536328489
+    },
+    {
+     "c": 800,
+     "flow": 65,
+     "slope_pub": 1.4413,
+     "half_width": 0.0102,
+     "slope": 1.4660321382749417,
+     "intercept_pub": 0.8725,
+     "intercept": 0.8658704692478914
+    },
+    {
+     "c": 800,
+     "flow": 70,
+     "slope_pub": 1.412,
+     "half_width": 0.0183,
+     "slope": 1.442567290093153,
+     "intercept_pub": 0.8723,
+     "intercept": 0.8646856779461795
+    },
+    {
+     "c": 800,
+     "flow": 75,
+     "slope_pub": 1.386,
+     "half_width": 0.0121,
+     "slope": 1.4304984833978387,
+     "intercept_pub": 0.8722,
+     "intercept": 0.8628418948328266
+    },
+    {
+     "c": 800,
+     "flow": 80,
+     "slope_pub": 1.3714,
+     "half_width": 0.0352,
+     "slope": 1.4208401151831147,
+     "intercept_pub": 0.871,
+     "intercept": 0.8610394526746195
+    },
+    {
+     "c": 810,
+     "flow": 30,
+     "slope_pub": 1.8673,
+     "half_width": 0.015,
+     "slope": 1.679471352764068,
+     "intercept_pub": 0.8707,
+     "intercept": 0.8760970361812556
+    },
+    {
+     "c": 810,
+     "flow": 55,
+     "slope_pub": 1.4856,
+     "half_width": 0.0452,
+     "slope": 1.4138772368174488,
+     "intercept_pub": 0.8609,
+     "intercept": 0.8655036558147725
+    },
+    {
+     "c": 830,
+     "flow": 30,
+     "slope_pub": 1.7698,
+     "half_width": 0.0347,
+     "slope": 1.5541733554754598,
+     "intercept_pub": 0.8597,
+     "intercept": 0.8648630803336118
+    },
+    {
+     "c": 830,
+     "flow": 55,
+     "slope_pub": 1.2865,
+     "half_width": 0.0185,
+     "slope": 1.276631754612762,
+     "intercept_pub": 0.8583,
+     "intercept": 0.854670589067639
+    }
+   ],
+   "slope_mean_abs_pct": 5.163176274057877,
+   "slope_bias_pct": -4.037235746857783,
+   "slope_worst_pct": 12.183672987034711,
+   "intercept_rms_mv": 5.507275750774289,
+   "voltage_at_0p1_rms_mv": 7.8064622511590285,
+   "voltage_at_0p1_worst_mv": 16.399584118842235
+  },
+  "csa003r_held_out": {
+   "rows": [
+    {
+     "c": 800,
+     "flow": 35,
+     "slope_pub": 1.451,
+     "half_width": NaN,
+     "slope": 1.6395820810535717,
+     "intercept_pub": 0.874,
+     "intercept": 0.8823657714645262
+    },
+    {
+     "c": 800,
+     "flow": 40,
+     "slope_pub": 1.445,
+     "half_width": NaN,
+     "slope": 1.567789148314643,
+     "intercept_pub": 0.871,
+     "intercept": 0.8815614634771858
+    },
+    {
+     "c": 800,
+     "flow": 45,
+     "slope_pub": 1.424,
+     "half_width": NaN,
+     "slope": 1.5132138738215888,
+     "intercept_pub": 0.867,
+     "intercept": 0.8806616465406768
+    },
+    {
+     "c": 800,
+     "flow": 50,
+     "slope_pub": 1.383,
+     "half_width": NaN,
+     "slope": 1.4707763024828981,
+     "intercept_pub": 0.866,
+     "intercept": 0.8796655459773086
+    },
+    {
+     "c": 800,
+     "flow": 55,
+     "slope_pub": 1.363,
+     "half_width": NaN,
+     "slope": 1.4372727569277466,
+     "intercept_pub": 0.867,
+     "intercept": 0.8785701115395722
+    },
+    {
+     "c": 800,
+     "flow": 60,
+     "slope_pub": 1.351,
+     "half_width": NaN,
+     "slope": 1.4052258296588598,
+     "intercept_pub": 0.865,
+     "intercept": 0.8779835571468119
+    },
+    {
+     "c": 800,
+     "flow": 65,
+     "slope_pub": 1.316,
+     "half_width": NaN,
+     "slope": 1.3784140162539429,
+     "intercept_pub": 0.865,
+     "intercept": 0.8773699537856781
+    },
+    {
+     "c": 800,
+     "flow": 70,
+     "slope_pub": 1.301,
+     "half_width": NaN,
+     "slope": 1.3557344693841191,
+     "intercept_pub": 0.866,
+     "intercept": 0.8767282183961327
+    },
+    {
+     "c": 800,
+     "flow": 75,
+     "slope_pub": 1.284,
+     "half_width": NaN,
+     "slope": 1.3363808530539543,
+     "intercept_pub": 0.864,
+     "intercept": 0.8760570757812103
+    },
+    {
+     "c": 800,
+     "flow": 80,
+     "slope_pub": 1.244,
+     "half_width": NaN,
+     "slope": 1.3249615247132038,
+     "intercept_pub": 0.868,
+     "intercept": 0.8746203681037622
+    }
+   ],
+   "slope_mean_abs_pct": 6.3106487477428015,
+   "slope_bias_pct": 6.3106487477428015,
+   "slope_worst_pct": 12.996697522644496,
+   "intercept_rms_mv": 11.465912044393571,
+   "voltage_at_0p1_rms_mv": 20.250381046684534,
+   "voltage_at_0p1_worst_mv": 27.223979569883387
+  }
+ },
+ "thresholds": [
+  {
+   "name": "Boudouard crossing, 800 C, 0.868 atm",
+   "published": 0.87,
+   "model": 0.901,
+   "unit": "CO fraction",
+   "source": "Meyen p. 83"
+  },
+  {
+   "name": "Boudouard crossing, 770 C, 0.868 atm",
+   "published": 0.79,
+   "model": 0.848,
+   "unit": "CO fraction",
+   "source": "Meyen p. 83"
+  },
+  {
+   "name": "CO needed to keep Ni reduced, 800 C",
+   "published": 0.0055,
+   "model": 0.0057,
+   "unit": "CO fraction",
+   "source": "Meyen p. 79"
+  },
+  {
+   "name": "Least conversion that keeps the inlet reducing",
+   "published": 0.11,
+   "model": 0.0798,
+   "unit": "conversion",
+   "source": "Meyen p. 115"
+  },
+  {
+   "name": "O2 from ten cells at 2 A",
+   "published": 6.0,
+   "model": 5.9694,
+   "unit": "g/h",
+   "source": "Hoffman 2022"
+  },
+  {
+   "name": "Safe voltage zone at 55 g/h and 2 A",
+   "published": 0.17,
+   "model": 0.2116,
+   "unit": "V per cell",
+   "source": "Hoffman 2022"
+  },
+  {
+   "name": "Loss of that zone for -30 C",
+   "published": 0.027,
+   "model": 0.0306,
+   "unit": "V per cell",
+   "source": "Hoffman 2022"
+  },
+  {
+   "name": "Carbon potential at 30% conversion",
+   "published": 1.123,
+   "model": 1.1284,
+   "unit": "V",
+   "source": "Meyen table 7"
+  },
+  {
+   "name": "Carbon potential at 40% conversion",
+   "published": 1.11,
+   "model": 1.1158,
+   "unit": "V",
+   "source": "Meyen table 7"
+  },
+  {
+   "name": "Carbon potential at 50% conversion",
+   "published": 1.099,
+   "model": 1.1059,
+   "unit": "V",
+   "source": "Meyen table 7"
+  },
+  {
+   "name": "Carbon potential at 60% conversion",
+   "published": 1.091,
+   "model": 1.0978,
+   "unit": "V",
+   "source": "Meyen table 7"
+  },
+  {
+   "name": "Carbon potential at 70% conversion",
+   "published": 1.084,
+   "model": 1.0909,
+   "unit": "V",
+   "source": "Meyen table 7"
+  }
+ ],
+ "safe_boundary": {
+  "rows": [
+   {
+    "flow": 30,
+    "published_pct": 58.977,
+    "model_pct": 74.8438758017518,
+    "supply_limited": false
+   },
+   {
+    "flow": 40,
+    "published_pct": 54.916,
+    "model_pct": 64.54902084846957,
+    "supply_limited": false
+   },
+   {
+    "flow": 50,
+    "published_pct": 50.855,
+    "model_pct": 56.932174427782634,
+    "supply_limited": false
+   },
+   {
+    "flow": 60,
+    "published_pct": 46.794,
+    "model_pct": 51.07395102698951,
+    "supply_limited": false
+   },
+   {
+    "flow": 70,
+    "published_pct": 42.733,
+    "model_pct": 46.41969809739418,
+    "supply_limited": false
+   },
+   {
+    "flow": 80,
+    "published_pct": 38.672,
+    "model_pct": 41.58504562937406,
+    "supply_limited": true
+   }
+  ],
+  "mean_gap_points": 7.076127638626963
+ },
+ "coking_onset": {
+  "rows": [
+   {
+    "flow": 35,
+    "conversion": 0.7,
+    "v_onset": 1.1605,
+    "carbon_potential": 1.09089987930326,
+    "excess_mv": 69.60012069674005
+   },
+   {
+    "flow": 40,
+    "conversion": 0.58,
+    "v_onset": 1.1866,
+    "carbon_potential": 1.099324907389959,
+    "excess_mv": 87.27509261004118
+   },
+   {
+    "flow": 45,
+    "conversion": 0.52,
+    "v_onset": 1.2068,
+    "carbon_potential": 1.1041931224910615,
+    "excess_mv": 102.6068775089386
+   },
+   {
+    "flow": 50,
+    "conversion": 0.5,
+    "v_onset": 1.2286,
+    "carbon_potential": 1.1059368338000004,
+    "excess_mv": 122.66316619999951
+   },
+   {
+    "flow": 55,
+    "conversion": 0.48,
+    "v_onset": 1.2689,
+    "carbon_potential": 1.1077488884225122,
+    "excess_mv": 161.15111157748774
+   },
+   {
+    "flow": 60,
+    "conversion": 0.44,
+    "v_onset": 1.3334,
+    "carbon_potential": 1.1116010458361707,
+    "excess_mv": 221.79895416382922
+   },
+   {
+    "flow": 65,
+    "conversion": 0.42,
+    "v_onset": 1.3336,
+    "carbon_potential": 1.1136545634880581,
+    "excess_mv": 219.94543651194175
+   }
+  ],
+  "least_excess_mv": 69.60012069674005,
+  "most_excess_mv": 221.79895416382922
+ },
+ "warm_up": {
+  "peak_top_w": 83.47429647398279,
+  "peak_bottom_w": 61.365654278464724,
+  "spread_ramp_c": 10.02814770993541,
+  "spread_steady_c": 3.980827363482831,
+  "published": {
+   "peak_top_w": 80,
+   "peak_bottom_w": 60,
+   "spread_ramp_c": 17,
+   "spread_steady_c": 5
+  }
+ }
+}
