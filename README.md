@@ -367,8 +367,8 @@ pressure sensor, for anything that changes altitude.
 
 ## Running it
 
-Needs a C compiler, `make` and Python. Tested only with Apple clang and Python 3.14 on macOS. The Linux workflow in
-`.github/` has never run.
+Needs a C compiler, `make` and Python. Tested with Python 3.14 and Apple clang on macOS, and with GCC on Linux in CI, which
+runs the tests and the deterministic results but not the fault study.
 
 ```
 make test      # C tests under address and undefined-behaviour sanitizers, pytest, ruff
